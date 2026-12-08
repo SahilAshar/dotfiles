@@ -149,6 +149,32 @@ Preserve the local `description` and "Gather inputs" section when merging.
 
 ---
 
+## janestreet/agent_skills
+
+**Repo**: https://github.com/janestreet/agent_skills (branch `master`, MIT)
+**Pinned at**: `7c6715c` (2026-11-03)
+
+| Local skill | Upstream path | Notes |
+|---|---|---|
+| `socratic-tutor` | `socratic-tutor/` | Full copy. Source comment in SKILL.md header tracks the pinned commit. Model-invocable on "teach me"/"quiz me"; our `teach` skill is `disable-model-invocation`, so they don't compete for triggers. |
+
+### How to update
+
+Check the repo for changes since the pinned commit:
+```bash
+gh api 'repos/janestreet/agent_skills/commits?path=socratic-tutor&since=2026-11-03' --jq '.[].sha'
+```
+
+Also scan the tree for new skills: `gh api 'repos/janestreet/agent_skills/git/trees/master?recursive=1' --jq '.tree[].path'`.
+
+### Update log
+
+| Date | What changed |
+|---|---|
+| 2026-12-07 | Initial install from `7c6715c`. |
+
+---
+
 ## Local-only skills
 
 These are ours — not pulled from any upstream:
