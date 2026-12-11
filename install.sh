@@ -337,6 +337,25 @@ deploy_claude_settings() {
       echo "✓ Deployed Claude statusline script to $statusline_dest"
     fi
   fi
+
+  # Link global CLAUDE.md (user-level instructions) if present.
+  # Symlinked, not copied, so edits made via ~/.claude/CLAUDE.md land in the repo.
+  local claude_md_src="$DOTFILES_DIR/.claude/CLAUDE.md"
+  if [ -f "$claude_md_src" ]; then
+    local claude_md_dest="$claude_config_dir/CLAUDE.md"
+    if [ "$(readlink -f "$claude_md_src")" = "$(readlink -f "$claude_md_dest")" ] 2>/dev/null; then
+      echo "✓ Claude CLAUDE.md already in place: $claude_md_dest"
+    elif [ -e "$claude_md_dest.bak" ]; then
+      echo "⚠ Warning: $claude_md_dest.bak exists; skipping CLAUDE.md link" >&2
+    else
+      if [ -e "$claude_md_dest" ] || [ -L "$claude_md_dest" ]; then
+        echo "→ Backing up existing CLAUDE.md: $claude_md_dest → $claude_md_dest.bak"
+        mv "$claude_md_dest" "$claude_md_dest.bak"
+      fi
+      ln -s "$claude_md_src" "$claude_md_dest"
+      echo "✓ Linked Claude CLAUDE.md: $claude_md_dest → $claude_md_src"
+    fi
+  fi
 }
 
 # Link universal skills into a tool's user-level discovery directory.

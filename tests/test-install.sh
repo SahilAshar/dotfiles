@@ -117,6 +117,14 @@ else
   fail "Deploys .claude/statusline-command.sh via deploy_claude_settings" "Missing statusline deploy in deploy_claude_settings"
 fi
 
+# Test: install.sh links the global CLAUDE.md via deploy_claude_settings
+# shellcheck disable=SC2016 # Intentional: matching literal $ in source
+if [ -f "$REPO_ROOT/.claude/CLAUDE.md" ] && grep -q 'ln -s "$claude_md_src" "$claude_md_dest"' "$INSTALL_SH"; then
+  pass "Links .claude/CLAUDE.md via deploy_claude_settings"
+else
+  fail "Links .claude/CLAUDE.md via deploy_claude_settings" "Missing .claude/CLAUDE.md or its symlink step"
+fi
+
 # Test: install.sh merges Claude settings via deploy_claude_settings
 if grep -q 'jq -s' "$INSTALL_SH" && grep -q 'deploy_claude_settings' "$INSTALL_SH"; then
   pass "Merges .claude/settings.json via deploy_claude_settings"
@@ -544,7 +552,9 @@ else
 fi
 
 # Test: uses yellow (color 33) for percentage
-if echo "$sl_output" | cat -v | grep -q '33m'; then
+# Match the raw escape: piping through `cat -v` breaks on macOS, which splits the
+# multi-byte "│" into invalid UTF-8 that BSD grep then refuses to match.
+if echo "$sl_output" | grep -q $'\033\\[33m30%'; then
   pass "Statusline: uses yellow for context percentage"
 else
   fail "Statusline: uses yellow for context percentage" "Expected color 33 in output"
