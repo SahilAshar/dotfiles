@@ -211,6 +211,32 @@ Preserve the local `description` edits on `ponytail` and `ponytail-review`. Also
 
 ---
 
+## heydamir/unslop
+
+**Repo**: https://github.com/heydamir/unslop (branch `main`, CC-BY-4.0)
+**Pinned at**: `896748a` (2026-12-11)
+
+| Local skill | Upstream path | Notes |
+|---|---|---|
+| `unslop` | `skills/unslop/` | Full copy of `SKILL.md`, `references/` (incl. `refs/*.webp`) and `scripts/`, minus `agents/openai.yaml`. CC-BY-4.0 requires keeping the author credit in SKILL.md and each reference file; don't strip it. `scripts/snapshot.mjs` and `scripts/story.mjs` need Playwright (and ffmpeg for video) at run time, installed per project, not by `install.sh`. |
+
+### How to update
+
+Check the repo for changes since the pinned commit:
+```bash
+gh api 'repos/heydamir/unslop/commits?path=skills/unslop&since=2026-12-11' --jq '.[].sha'
+```
+
+Re-read `scripts/` on every update before copying them in; they run locally with Node.
+
+### Update log
+
+| Date | What changed |
+|---|---|
+| 2026-12-11 | Initial install from `896748a`. |
+
+---
+
 ## Local-only skills
 
 These are ours — not pulled from any upstream:
