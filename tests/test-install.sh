@@ -552,7 +552,9 @@ else
 fi
 
 # Test: uses yellow (color 33) for percentage
-if echo "$sl_output" | cat -v | grep -q '33m'; then
+# Match the raw escape: piping through `cat -v` breaks on macOS, which splits the
+# multi-byte "│" into invalid UTF-8 that BSD grep then refuses to match.
+if echo "$sl_output" | grep -q $'\033\\[33m30%'; then
   pass "Statusline: uses yellow for context percentage"
 else
   fail "Statusline: uses yellow for context percentage" "Expected color 33 in output"
