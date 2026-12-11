@@ -1,0 +1,50 @@
+# swarm/swarm.yaml: the swarm as code.
+# The lead writes it, the human approves the plan, the lead runs exactly what it declares.
+# Change a running swarm by editing this file and showing the diff.
+
+goal: ""                # one sentence the human would recognise
+
+problems:               # every agent below traces to one id
+  - id: 1
+    what: ""            # in the human's own words
+    owner: ""           # agent name
+
+done_bar:               # commands someone other than the author can run
+  - ""
+
+baseline: ""            # why several agents beat one agent here
+
+caps:
+  dollars: 0
+  panes: 0              # what the machine holds with headroom (10 on the 16 GB Mac)
+  end: ""               # local time the swarm stops, e.g. 2026-12-06 08:00 ET
+
+gates:                  # what only the human approves
+  - spend above the dollar cap
+  - irreversible actions
+
+lead_may:               # what the lead changes without a new plan
+  - reword a brief
+  - reorder tickets inside a phase
+  - replace a crashed agent with an identical one
+
+phases:                 # run in order; each phase picks its own structure
+  - name: explore
+    structure: explore-apart      # explore-apart | decoupled-builders | coupled-team
+    exit: ""                      # the check that ends this phase
+    agents:
+      - name: ""
+        role: explorer            # explorer | builder | build | attack | audit | second-method | sub-lead
+        model: ""
+        problem: 1
+        inputs: []                # allowed inputs: the only material this agent receives
+        workspace: ""             # worktree path
+    judge:
+      name: ""
+      model: ""                   # a different model from the agents it judges, where available
+      inputs: [task, artifact, done_bar]
+
+channels:
+  inbox: swarm/run/inbox.txt
+  board: swarm/BOARD.md
+  ledger: swarm/ledger.md

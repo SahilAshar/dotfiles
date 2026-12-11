@@ -188,6 +188,7 @@ These are ours — not pulled from any upstream:
 - `review-top-down`
 - `serve-insights`
 - `session-log`
+- `swarm`
 - `sync-dotfiles`
 - `test-strategy`
 - `technical-writing-cleanup`
