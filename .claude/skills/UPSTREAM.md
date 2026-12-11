@@ -175,6 +175,42 @@ Also scan the tree for new skills: `gh api 'repos/janestreet/agent_skills/git/tr
 
 ---
 
+## DietrichGebert/ponytail
+
+**Repo**: https://github.com/DietrichGebert/ponytail (branch `main`, MIT)
+**Pinned at**: `14f133a` (2026-12-11)
+
+The repo is a multi-host plugin (hooks, status-line band, per-host rule copies). We carry only the prompt-only skills from `skills/`. Session-wide activation and `/ponytail lite|full|ultra` persistence come from the plugin's hooks, which we don't install, so here a level applies for as long as the skill text is in context.
+
+| Local skill | Upstream path | Notes |
+|---|---|---|
+| `ponytail` | `skills/ponytail/` | Adapted: `description` no longer says "use on any coding task", so it fires only on explicit triggers ("ponytail", "be lazy", "yagni", over-engineering complaints). Body unchanged. |
+| `ponytail-review` | `skills/ponytail-review/` | Adapted: dropped the generic "review this" / "code review" / "review my PR" triggers so it doesn't compete with our `code-review`. Body unchanged. |
+| `ponytail-audit` | `skills/ponytail-audit/` | Full copy. |
+| `ponytail-debt` | `skills/ponytail-debt/` | Full copy. |
+
+### Skills we DON'T pull
+
+- `ponytail-help`: reference card for the plugin's band, hooks, config file and `/plugin` update flow, none of which we install.
+- `ponytail-gain`: displays the upstream benchmark scoreboard. Static marketing figures with no per-repo meaning.
+
+### How to update
+
+Check the repo for changes since the pinned commit:
+```bash
+gh api 'repos/DietrichGebert/ponytail/commits?path=skills&since=2026-12-11' --jq '.[].sha'
+```
+
+Preserve the local `description` edits on `ponytail` and `ponytail-review`. Also scan `skills/` for new skills.
+
+### Update log
+
+| Date | What changed |
+|---|---|
+| 2026-12-11 | Initial install from `14f133a`. |
+
+---
+
 ## Local-only skills
 
 These are ours — not pulled from any upstream:
