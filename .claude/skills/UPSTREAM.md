@@ -175,6 +175,101 @@ Also scan the tree for new skills: `gh api 'repos/janestreet/agent_skills/git/tr
 
 ---
 
+## DietrichGebert/ponytail
+
+**Repo**: https://github.com/DietrichGebert/ponytail (branch `main`, MIT)
+**Pinned at**: `14f133a` (2026-12-11)
+
+The repo is a multi-host plugin (hooks, status-line band, per-host rule copies). We carry only the prompt-only skills from `skills/`. Session-wide activation and `/ponytail lite|full|ultra` persistence come from the plugin's hooks, which we don't install, so here a level applies for as long as the skill text is in context.
+
+| Local skill | Upstream path | Notes |
+|---|---|---|
+| `ponytail` | `skills/ponytail/` | Adapted: `description` no longer says "use on any coding task", so it fires only on explicit triggers ("ponytail", "be lazy", "yagni", over-engineering complaints). Body unchanged. |
+| `ponytail-review` | `skills/ponytail-review/` | Adapted: dropped the generic "review this" / "code review" / "review my PR" triggers so it doesn't compete with our `code-review`. Body unchanged. |
+| `ponytail-audit` | `skills/ponytail-audit/` | Full copy. |
+| `ponytail-debt` | `skills/ponytail-debt/` | Full copy. |
+
+### Skills we DON'T pull
+
+- `ponytail-help`: reference card for the plugin's band, hooks, config file and `/plugin` update flow, none of which we install.
+- `ponytail-gain`: displays the upstream benchmark scoreboard. Static marketing figures with no per-repo meaning.
+
+### How to update
+
+Check the repo for changes since the pinned commit:
+```bash
+gh api 'repos/DietrichGebert/ponytail/commits?path=skills&since=2026-12-11' --jq '.[].sha'
+```
+
+Preserve the local `description` edits on `ponytail` and `ponytail-review`. Also scan `skills/` for new skills.
+
+### Update log
+
+| Date | What changed |
+|---|---|
+| 2026-12-11 | Initial install from `14f133a`. |
+
+---
+
+## heydamir/unslop
+
+**Repo**: https://github.com/heydamir/unslop (branch `main`, CC-BY-4.0)
+**Pinned at**: `896748a` (2026-12-11)
+
+| Local skill | Upstream path | Notes |
+|---|---|---|
+| `unslop` | `skills/unslop/` | Full copy of `SKILL.md`, `references/` (incl. `refs/*.webp`) and `scripts/`, minus `agents/openai.yaml`. CC-BY-4.0 requires keeping the author credit in SKILL.md and each reference file; don't strip it. `scripts/snapshot.mjs` and `scripts/story.mjs` need Playwright (and ffmpeg for video) at run time, installed per project, not by `install.sh`. |
+
+### How to update
+
+Check the repo for changes since the pinned commit:
+```bash
+gh api 'repos/heydamir/unslop/commits?path=skills/unslop&since=2026-12-11' --jq '.[].sha'
+```
+
+Re-read `scripts/` on every update before copying them in; they run locally with Node.
+
+### Update log
+
+| Date | What changed |
+|---|---|
+| 2026-12-11 | Initial install from `896748a`. |
+
+---
+
+## google/elephant-goldfish-model
+
+**Repo**: https://github.com/google/elephant-goldfish-model (branch `main`, Apache-2.0)
+**Pinned at**: `239a763` (2026-12-11)
+
+Upstream ships EGM as a multi-host plugin: skills read shared personas, standards and docs from a plugin root (`${CLAUDE_PLUGIN_ROOT}` in Claude, `../../` elsewhere), and Claude reviewers are registered `egm:` agent types. We port it to **plain skills** so the same folders work in Claude Code and Codex (`install.sh` links them into both). The shared files live in a hub skill, `egm`, and every `egm-*` skill resolves them as `../egm/`. That path works lexically and through the per-skill symlinks.
+
+| Local skill | Upstream path | Notes |
+|---|---|---|
+| `egm` | `agents/`, `resources/document_standards/`, `LICENSE` (full copies); `resources/execution_instructions.md`, `docs/{claude,codex,harnesses}.md` (adapted) | **Local hub.** `SKILL.md` is ours: an index of the skills plus the folder layout. `execution_instructions.md`: *Plugin-Root Resource Paths* rewritten to `../egm/`. `docs/claude.md`: rewritten (no plugin, no registered reviewer types: general-purpose subagents told to read their persona, with read-only limits stated in the task since no adapter enforces them; `CLAUDE.md` is not excluded). `docs/codex.md`: install section rewritten, Verification and ChatGPT sections dropped. `docs/harnesses.md`: only Delegation, Question Gates and Artifact Directory kept. |
+| `egm-bootstrap`, `egm-brainstorm`, `egm-draft`, `egm-drift-report`, `egm-lite`, `egm-resolve`, `egm-review`, `egm-review-loop` | `skills/<name>/` (`SKILL.md` + `references/`) | Mechanical rewrite only: `../../docs/` and `../../resources/` → `../egm/...`; the `${CLAUDE_PLUGIN_ROOT}/docs/claude.md` line → link to `../egm/docs/claude.md`; the Claude/Gemini plugin-path parentheticals dropped; `/egm:egm-*` → `/egm-*`; `metadata.logo` dropped. |
+
+Not carried: `.claude-plugin/` and other host adapters, `openai/skills/egm-in-chat`, per-skill `TEST.md`, `test_scenarios.yaml`, `agents/openai.yaml`, `assets/`.
+
+### How to update
+
+Check the repo for changes since the pinned commit:
+```bash
+gh api 'repos/google/elephant-goldfish-model/commits?path=skills&since=2026-12-11' --jq '.[].sha'
+gh api 'repos/google/elephant-goldfish-model/commits?path=agents&since=2026-12-11' --jq '.[].sha'
+gh api 'repos/google/elephant-goldfish-model/commits?path=resources&since=2026-12-11' --jq '.[].sha'
+```
+
+Re-port the eight `egm-*` skills rather than 3-way merging: take upstream's new `SKILL.md`, apply the rewrites in the table above, then check that `grep -rE 'CLAUDE_PLUGIN_ROOT|\.\./\.\./|egm:egm' .claude/skills/egm-*` finds nothing and that every relative link resolves. Diff upstream's `docs/claude.md` and port changes into our rewritten `egm/docs/claude.md` by hand; `egm/SKILL.md` is ours. Copy new personas or standards into `egm/` as-is.
+
+### Update log
+
+| Date | What changed |
+|---|---|
+| 2026-12-11 | Initial port from `239a763`. |
+
+---
+
 ## Local-only skills
 
 These are ours — not pulled from any upstream:
