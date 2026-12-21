@@ -54,6 +54,7 @@ The installer is fully idempotent - safe to run multiple times.
   settings.json        # Claude Code settings (merged into ~/.claude/)
   statusline-command.sh # Claude Code statusline script
   skills/              # Universal skills (deployed to Claude Code and Codex)
+    caffeinate/        # Keep a Mac awake in the background
     debug/             # Systematic debugging methodology
     design-review/     # Two-reviewer architecture review
     herdr/             # On-demand Herdr discovery
