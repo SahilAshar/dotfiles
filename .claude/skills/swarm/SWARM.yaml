@@ -16,7 +16,7 @@ baseline: ""            # why several agents beat one agent here
 
 caps:
   dollars: 0
-  panes: 0              # what the machine holds with headroom (10 on the 16 GB Mac)
+  panes: 0              # the `panes` number from limits.sh, run on the host machine
   end: ""               # local time the swarm stops, e.g. 2026-12-06 08:00 ET
 
 gates:                  # what only the human approves
