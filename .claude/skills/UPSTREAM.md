@@ -270,6 +270,32 @@ Re-port the eight `egm-*` skills rather than 3-way merging: take upstream's new 
 
 ---
 
+## emilkowalski/skills
+
+**Repo**: https://github.com/emilkowalski/skills (branch `main`, MIT)
+**Pinned at**: `00bbd9e` (2027-01-01)
+
+| Local skill | Upstream path | Notes |
+|---|---|---|
+| `find-me-a-prompt` | `skills/find-me-a-prompt/` | Full copy of `SKILL.md` and `PROMPTS.md` (the 18 prompts from aiforui.dev/prompts, quoted word for word; don't reword them). Source comment in SKILL.md tracks the pinned commit. `disable-model-invocation`, so it only runs as `/find-me-a-prompt`. It suggests `/fix-layout-shift` only if that skill is installed; we don't carry it. |
+
+The repo's other skills (animation, design and UI) are not pulled.
+
+### How to update
+
+Check the repo for changes since the pinned commit:
+```bash
+gh api 'repos/emilkowalski/skills/commits?path=skills/find-me-a-prompt&since=2027-01-01' --jq '.[].sha'
+```
+
+### Update log
+
+| Date | What changed |
+|---|---|
+| 2027-01-01 | Initial install from `00bbd9e`. |
+
+---
+
 ## Local-only skills
 
 These are ours — not pulled from any upstream:
